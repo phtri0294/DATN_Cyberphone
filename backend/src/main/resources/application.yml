@@ -1,0 +1,26 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:sqlserver://localhost:1433;databaseName=CyberPhoneDB;encrypt=true;trustServerCertificate=true}
+    username: ${DB_USER:cyberphone_app}
+    password: ${DB_PASSWORD:}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.SQLServerDialect
+
+cyberphone:
+  jwt-secret-base64: ${JWT_SECRET_BASE64:}
+  jwt-ttl-minutes: ${JWT_TTL_MINUTES:60}
+  cors-origin: ${CORS_ORIGIN:http://localhost:5173}
+  dev-admin-enabled: ${DEV_ADMIN_ENABLED:false}
+  dev-admin-email: ${DEV_ADMIN_EMAIL:}
+  dev-admin-password: ${DEV_ADMIN_PASSWORD:}

@@ -1,0 +1,358 @@
+openapi: 3.0.3
+info:
+  title: CyberPhone Sprint 2 REST API
+  version: 0.2.0
+  description: |
+    Draft contract mirrored from delivered source. Not yet verified against a running SQL Server.
+servers:
+  - url: http://localhost:8080
+tags:
+  - name: Authentication
+  - name: Profile
+  - name: Catalog
+  - name: Administration
+security:
+  - Bearer: []
+paths:
+  /api/auth/register:
+    post:
+      tags: [Authentication]
+      security: []
+      summary: Register CUSTOMER only
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Register'
+      responses:
+        '201':
+          description: Registered customer; never returns password hash
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400': {description: Validation failure}
+        '409': {description: Username or email unique conflict}
+  /api/auth/login:
+    post:
+      tags: [Authentication]
+      security: []
+      summary: Login with username or email
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [login, password]
+              properties:
+                login: {type: string}
+                password: {type: string}
+      responses:
+        '200':
+          description: JWT bearer access token and user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Token'
+        '401': {description: Incorrect credentials}
+  /api/account/me:
+    get:
+      tags: [Profile]
+      summary: Own profile
+      responses:
+        '200':
+          description: Own profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+        '401': {description: Unauthenticated}
+    put:
+      tags: [Profile]
+      summary: Update own name, phone and address
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [fullName, phone]
+              properties:
+                fullName: {type: string, maxLength: 150}
+                phone: {type: string}
+                address: {type: string, maxLength: 500}
+      responses:
+        '200': {description: Updated Profile}
+        '400': {description: Validation failed}
+        '401': {description: Unauthenticated}
+  /api/categories:
+    get:
+      tags: [Catalog]
+      security: []
+      summary: Visible categories
+      responses:
+        '200':
+          description: List
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Category'}
+  /api/products:
+    get:
+      tags: [Catalog]
+      security: []
+      summary: Filter, sort and page visible products
+      parameters:
+        - {in: query, name: q, schema: {type: string}}
+        - {in: query, name: categoryId, schema: {type: integer, format: int64}}
+        - {in: query, name: minPrice, schema: {type: number}}
+        - {in: query, name: maxPrice, schema: {type: number}}
+        - {in: query, name: sort, schema: {type: string, enum: [newest, nameAsc, nameDesc, priceAsc, priceDesc], default: newest}}
+        - {in: query, name: page, schema: {type: integer, default: 0, minimum: 0}}
+        - {in: query, name: size, schema: {type: integer, default: 12, minimum: 1, maximum: 100}}
+      responses:
+        '200':
+          description: Spring Page object, content is list of ProductSummary
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  content:
+                    type: array
+                    items: {$ref: '#/components/schemas/ProductSummary'}
+                  totalElements: {type: integer}
+                  totalPages: {type: integer}
+                  number: {type: integer}
+        '400': {description: Bad price range/sort/paging}
+  /api/products/{id}:
+    get:
+      tags: [Catalog]
+      security: []
+      summary: Visible product detail and active variants
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200':
+          description: Product detail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '404': {description: Missing or hidden}
+  /api/admin/categories:
+    get:
+      tags: [Administration]
+      summary: List all categories including hidden
+      responses:
+        '200':
+          description: All categories
+    post:
+      tags: [Administration]
+      summary: Create category
+      requestBody:
+        $ref: '#/components/requestBodies/CategoryInput'
+      responses:
+        '201': {description: Created}
+        '400': {description: Invalid payload}
+        '401': {description: Missing token}
+        '403': {description: Not admin}
+        '409': {description: Duplicate name}
+  /api/admin/categories/{id}:
+    put:
+      tags: [Administration]
+      parameters: [{$ref: '#/components/parameters/Id'}]
+      requestBody: {$ref: '#/components/requestBodies/CategoryInput'}
+      responses:
+        '200': {description: Updated}
+        '404': {description: Not found}
+  /api/admin/categories/{id}/hide:
+    patch:
+      tags: [Administration]
+      parameters: [{$ref: '#/components/parameters/Id'}]
+      responses:
+        '200': {description: Soft-hidden}
+        '404': {description: Not found}
+  /api/admin/products:
+    get:
+      tags: [Administration]
+      summary: All products including hidden and variants
+      responses:
+        '200': {description: All products}
+        '403': {description: Not admin}
+    post:
+      tags: [Administration]
+      requestBody: {$ref: '#/components/requestBodies/ProductInput'}
+      responses:
+        '201': {description: Created}
+        '400': {description: Invalid category/input}
+        '403': {description: Not admin}
+  /api/admin/products/{id}:
+    get:
+      tags: [Administration]
+      parameters: [{$ref: '#/components/parameters/Id'}]
+      responses:
+        '200': {description: Product detail including hidden variants}
+        '404': {description: Not found}
+    put:
+      tags: [Administration]
+      parameters: [{$ref: '#/components/parameters/Id'}]
+      requestBody: {$ref: '#/components/requestBodies/ProductInput'}
+      responses:
+        '200': {description: Updated}
+        '400': {description: Invalid}
+    # no hard DELETE by design; FK-preserving soft hide endpoint below
+  /api/admin/products/{id}/hide:
+    patch:
+      tags: [Administration]
+      parameters: [{$ref: '#/components/parameters/Id'}]
+      responses:
+        '200': {description: Soft-hidden}
+  /api/admin/products/{id}/variants:
+    post:
+      tags: [Administration]
+      parameters: [{$ref: '#/components/parameters/Id'}]
+      requestBody: {$ref: '#/components/requestBodies/VariantInput'}
+      responses:
+        '201': {description: Created SKU; stock defaults in SQL}
+        '409': {description: Duplicate SKU}
+  /api/admin/variants/{id}:
+    put:
+      tags: [Administration]
+      parameters: [{$ref: '#/components/parameters/Id'}]
+      requestBody: {$ref: '#/components/requestBodies/VariantInput'}
+      responses:
+        '200': {description: Updated SKU, not stock}
+        '404': {description: Not found}
+  /api/admin/variants/{id}/hide:
+    patch:
+      tags: [Administration]
+      parameters: [{$ref: '#/components/parameters/Id'}]
+      responses:
+        '200': {description: Hidden SKU}
+components:
+  securitySchemes:
+    Bearer: {type: http, scheme: bearer, bearerFormat: JWT}
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: {type: integer, format: int64}
+  schemas:
+    Register:
+      type: object
+      required: [username, email, fullName, password, phone]
+      properties:
+        username: {type: string, minLength: 3, maxLength: 100}
+        email: {type: string, format: email, maxLength: 254}
+        fullName: {type: string, minLength: 2, maxLength: 150}
+        password: {type: string, format: password, minLength: 8, maxLength: 72}
+        phone: {type: string}
+    User:
+      type: object
+      properties:
+        id: {type: integer, format: int64}
+        username: {type: string}
+        email: {type: string}
+        fullName: {type: string}
+        roles: {type: array, items: {type: string}}
+    Token:
+      type: object
+      properties:
+        accessToken: {type: string}
+        tokenType: {type: string, example: Bearer}
+        expiresInSeconds: {type: integer}
+        user: {$ref: '#/components/schemas/User'}
+    Profile:
+      type: object
+      properties:
+        id: {type: integer, format: int64}
+        username: {type: string}
+        email: {type: string}
+        fullName: {type: string}
+        phone: {type: string}
+        address: {type: string}
+    Category:
+      type: object
+      properties:
+        id: {type: integer, format: int64}
+        name: {type: string}
+        description: {type: string}
+        active: {type: boolean}
+    Variant:
+      type: object
+      properties:
+        id: {type: integer, format: int64}
+        sku: {type: string}
+        color: {type: string}
+        storage: {type: string}
+        ram: {type: string}
+        price: {type: number}
+        stockQuantity: {type: integer}
+        imageUrl: {type: string}
+        status: {type: string}
+    ProductSummary:
+      type: object
+      properties:
+        id: {type: integer, format: int64}
+        categoryId: {type: integer, format: int64}
+        categoryName: {type: string}
+        name: {type: string}
+        brand: {type: string}
+        minPrice: {type: number}
+        imageUrl: {type: string}
+    Product:
+      type: object
+      properties:
+        id: {type: integer, format: int64}
+        categoryId: {type: integer, format: int64}
+        categoryName: {type: string}
+        name: {type: string}
+        brand: {type: string}
+        description: {type: string}
+        active: {type: boolean}
+        variants: {type: array, items: {$ref: '#/components/schemas/Variant'}}
+  requestBodies:
+    CategoryInput:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [name, active]
+            properties:
+              name: {type: string, maxLength: 150}
+              description: {type: string}
+              active: {type: boolean}
+    ProductInput:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [categoryId, name, active]
+            properties:
+              categoryId: {type: integer, format: int64}
+              name: {type: string}
+              brand: {type: string}
+              description: {type: string}
+              active: {type: boolean}
+    VariantInput:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [sku, price]
+            properties:
+              sku: {type: string}
+              color: {type: string}
+              storage: {type: string}
+              ram: {type: string}
+              price: {type: number, minimum: 0}
+              imageUrl: {type: string}
+              status: {type: string, enum: [ACTIVE, HIDDEN]}

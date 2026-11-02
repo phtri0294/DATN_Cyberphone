@@ -1,0 +1,26 @@
+﻿# Build output
+target/
+build/
+dist/
+node_modules/
+*.class
+# IDE
+.vscode/
+.idea/
+*.iml
+# Environment
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+application-local.yaml
+**/secrets/
+*.pem
+*.key
+# Logs
+*.log
+logs/
+# System
+.DS_Store
+Thumbs.db
