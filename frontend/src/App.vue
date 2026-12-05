@@ -1,17 +1,20 @@
 <!-- Task: S2-09 / S2-10 |  Sang -->
 
 <script setup>
-import { useRouter } from 'vue-router'
+import { useRouter,useRoute } from 'vue-router'
+import ChatWidget from './components/ChatWidget.vue'
 
 import {
   session,
-  isAdmin,
+  canAccessManagement,
   logout
 } from './services/api'
 
 // ==================== ROUTER ====================
 
 const router = useRouter()
+const route = useRoute()
+const management = () => route.path.startsWith('/management')
 
 // ==================== LOGOUT ====================
 
@@ -27,7 +30,7 @@ function signOut() {
 
     <!-- ==================== HEADER ==================== -->
 
-    <header class="topbar">
+    <header v-if="!management()" class="topbar">
 
       <div class="container nav">
 
@@ -54,22 +57,17 @@ function signOut() {
             iPhone
           </RouterLink>
 
-          <!-- ACCOUNT -->
+          <RouterLink to="/cart">Giỏ hàng</RouterLink>
+        <RouterLink v-if="session.token" to="/account/orders">Đơn của tôi</RouterLink>
+        <RouterLink v-if="session.token" to="/account/favorites">Yêu thích</RouterLink>
+        <RouterLink v-if="canAccessManagement()" to="/management">Hệ thống quản lý</RouterLink>
+                <!-- ACCOUNT -->
 
           <RouterLink
             v-if="session.token"
             to="/account"
           >
             Tài khoản
-          </RouterLink>
-
-          <!-- ADMIN -->
-
-          <RouterLink
-            v-if="isAdmin()"
-            to="/admin/catalog"
-          >
-            Quản trị
           </RouterLink>
 
           <!-- LOGIN -->
@@ -99,7 +97,7 @@ function signOut() {
 
     <!-- ==================== MAIN CONTENT ==================== -->
 
-    <main class="container">
+    <main :class="management() ? 'management-root' : 'container'">
 
       <RouterView />
 
@@ -107,9 +105,9 @@ function signOut() {
 
     <!-- ==================== FOOTER ==================== -->
 
-    <footer class="footer">
-      CyberPhone · Sprint 2 · Demo catalog và tài khoản ·
-      Không hỗ trợ thanh toán trong bản này
+    <ChatWidget v-if="session.token && !management()" />
+    <footer v-if="!management()" class="footer">
+      CyberPhone · MVP 6 Sprint · iPhone & phụ kiện
     </footer>
 
   </div>
