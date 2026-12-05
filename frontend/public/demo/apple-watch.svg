@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-label="Minh họa Apple Watch">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f8fafc"/><stop offset="1" stop-color="#607178" stop-opacity=".28"/></linearGradient>
+  <linearGradient id="screen" x2="1" y2="1"><stop stop-color="#607178"/><stop offset="1" stop-color="#b8d7e8"/></linearGradient></defs>
+  <rect width="480" height="480" rx="40" fill="url(#bg)"/>
+  <circle cx="390" cy="87" r="75" fill="#607178" opacity=".11"/><rect x="207" y="46" width="66" height="320" rx="23" fill="#aeb9ca"/>
+    <rect x="157" y="134" width="165" height="169" rx="43" fill="#141923" stroke="#e8eef7" stroke-width="9"/>
+    <circle cx="239" cy="218" r="57" fill="none" stroke="#e98199" stroke-width="15"/>
+    <circle cx="239" cy="218" r="35" fill="none" stroke="#7ed9cc" stroke-width="12"/>
+  <text x="240" y="400" font-family="Arial,sans-serif" font-size="23" font-weight="bold" text-anchor="middle" fill="#1f2937">Apple Watch</text>
+  <text x="240" y="431" font-family="Arial,sans-serif" font-size="15" text-anchor="middle" fill="#64748b">CYBERPHONE · HÌNH MINH HỌA</text>
+  </svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-label="Minh họa AirPods Pro">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f8fafc"/><stop offset="1" stop-color="#7893a4" stop-opacity=".28"/></linearGradient>
+  <linearGradient id="screen" x2="1" y2="1"><stop stop-color="#7893a4"/><stop offset="1" stop-color="#b8d7e8"/></linearGradient></defs>
+  <rect width="480" height="480" rx="40" fill="url(#bg)"/>
+  <circle cx="390" cy="87" r="75" fill="#7893a4" opacity=".11"/><rect x="128" y="191" width="224" height="118" rx="56" fill="#fff" stroke="#dbe3ed" stroke-width="10"/>
+    <path d="M173 142 C165 94 210 86 214 128 L215 210" stroke="#f8fafc" stroke-width="27" stroke-linecap="round"/>
+    <path d="M267 142 C275 94 320 86 308 128 L306 210" stroke="#f8fafc" stroke-width="27" stroke-linecap="round"/>
+    <rect x="190" y="257" width="100" height="6" rx="3" fill="#a1a1aa"/>
+  <text x="240" y="400" font-family="Arial,sans-serif" font-size="23" font-weight="bold" text-anchor="middle" fill="#1f2937">AirPods Pro</text>
+  <text x="240" y="431" font-family="Arial,sans-serif" font-size="15" text-anchor="middle" fill="#64748b">CYBERPHONE · HÌNH MINH HỌA</text>
+  </svg>
