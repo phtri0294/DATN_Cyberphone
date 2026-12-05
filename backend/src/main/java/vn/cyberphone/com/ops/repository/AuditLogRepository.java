@@ -1,0 +1,12 @@
+package cyberphone.com.ops.repository;
+
+import cyberphone.com.ops.entity.AuditLog;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+/**
+ * Task S2-DB-01-PR-B | Planned writer Dung; reviewer Tri.
+ * Candidate Spring Data repository. JPA runtime / DB queries NOT_RUN.
+ * Entity PK type is derived from V3.6 Entity mapping, not V15.
+ */
+public interface AuditLogRepository extends JpaRepository<AuditLog, Long> {
+}
