@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
+<rect width="360" height="360" fill="white"/><rect x="12" y="12" width="336" height="336" rx="16" fill="#f4f7fb" stroke="#d13742" stroke-width="4"/>
+<text x="180" y="66" text-anchor="middle" font-family="Arial" font-size="21" font-weight="bold" fill="#bb2434">QR DEMO</text>
+<text x="180" y="164" text-anchor="middle" font-family="Arial" font-size="30" font-weight="bold" fill="#aa2635">KHÔNG</text>
+<text x="180" y="204" text-anchor="middle" font-family="Arial" font-size="30" font-weight="bold" fill="#aa2635">QUÉT TRẢ TIỀN</text>
+<text x="180" y="270" text-anchor="middle" font-family="Arial" font-size="15" fill="#334155">Nhóm thay bằng ảnh QR thật</text>
+<text x="180" y="296" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">khi triển khai thanh toán</text>
+</svg>

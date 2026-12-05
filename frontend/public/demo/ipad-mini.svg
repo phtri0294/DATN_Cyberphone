@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-label="Minh họa iPad Mini">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f8fafc"/><stop offset="1" stop-color="#6992b0" stop-opacity=".28"/></linearGradient>
+  <linearGradient id="screen" x2="1" y2="1"><stop stop-color="#6992b0"/><stop offset="1" stop-color="#b8d7e8"/></linearGradient></defs>
+  <rect width="480" height="480" rx="40" fill="url(#bg)"/>
+  <circle cx="390" cy="87" r="75" fill="#6992b0" opacity=".11"/><rect x="142" y="43" width="196" height="319" rx="31" fill="#111827" stroke="#93a2b6" stroke-width="6"/>
+    <rect x="153" y="57" width="174" height="291" rx="22" fill="url(#screen)"/>
+    <ellipse cx="249" cy="171" rx="87" ry="105" fill="#fbc7a9" opacity=".30"/>
+    <ellipse cx="246" cy="175" rx="46" ry="98" fill="#6c5ce7" opacity=".30" transform="rotate(35 246 175)"/>
+    <rect x="206" y="63" width="65" height="14" rx="8" fill="#111827"/>
+    <circle cx="317" cy="68" r="5" fill="#111827"/>
+  <text x="240" y="400" font-family="Arial,sans-serif" font-size="23" font-weight="bold" text-anchor="middle" fill="#1f2937">iPad Mini</text>
+  <text x="240" y="431" font-family="Arial,sans-serif" font-size="15" text-anchor="middle" fill="#64748b">CYBERPHONE · HÌNH MINH HỌA</text>
+  </svg>
